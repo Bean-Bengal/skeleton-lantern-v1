@@ -179,29 +179,27 @@
 
 </script>
 <script>
-var MOUTH_Y=12, GAP=3, TOOTH=2;
-var model=Kit.voxel({title:'Skeleton Lantern v1',by:'Bean',note:'Lantern with a skeleton face. Tooth gaps are 3 cubes (6 mm).',
+var MOUTH_Y=9, GAP=3, TOOTH=2;
+var model=Kit.voxel({title:'Skeleton Lantern v1',by:'Bean',note:'Lantern with a skeleton face. Tooth gaps are 3 cubes (6 mm). Walls 2 cubes (4 mm).',
 palette:{b:'#5a4a3a',w:'#e8dcc0',o:'#d98a2b',k:'#2a2622',h:'#8a8a8a'},mm:2,spin:true,yaw:0.4,pitch:0.4,
 build:function(m){
  m.box(-10,0,-10,21,2,21,'b');
  m.box(-9,2,-9,19,22,19,'o');
- m.box(-10,12,-10,21,2,21,'o');
- m.carve.box(-7,4,-7,15,18,15);
+ m.carve.box(-7,2,-7,15,22,15);
  m.box(-9,24,-9,19,2,19,'b');
+ // handle arch, centred
  m.box(-6,26,0,2,6,2,'h');m.box(5,26,0,2,6,2,'h');m.box(-6,32,0,13,2,2,'h');
  // eyes
- m.carve.box(-6,16,8,4,4,4);m.carve.box(3,16,8,4,4,4);
+ m.carve.box(-6,14,7,4,4,4);m.carve.box(3,14,7,4,4,4);
  // nose
- m.carve.box(0,13,8,1,3,4);
+ m.carve.box(0,10,7,1,3,4);
  // mouth band
- m.carve.box(-7,MOUTH_Y-3,8,15,3,4);
- // teeth fill gaps pattern
- for(var x=-7;x<=7;x+=GAP+TOOTH-GAP+ (GAP-0)){ }
- for(var x=-7;x<=6;x+=TOOTH+GAP){ m.box(x,MOUTH_Y-3,8,TOOTH,3,2,'w'); }
- m.paint(function(x,y,z,c){return c;});
+ m.carve.box(-7,MOUTH_Y-3,7,15,3,4);
+ // teeth fill the band, full depth of wall
+ for(var x=-7;x<=6;x+=TOOTH+GAP){ m.box(x,MOUTH_Y-3,7,TOOTH,3,3,'w'); }
 }});
 (function(){
- var gaps=[],run=0,start=-7;
+ var gaps=[],run=0;
  for(var x=-7;x<=7;x++){var tooth=false;for(var t=-7;t<=6;t+=TOOTH+GAP){if(x>=t&&x<t+TOOTH)tooth=true;}
   if(!tooth)run++;else{if(run)gaps.push(run);run=0;}}
  if(run)gaps.push(run);
